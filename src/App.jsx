@@ -1,19 +1,20 @@
-import { useEffect, useState } from "react"
-import axios from "axios"
+
+import { Routes, Route } from 'react-router-dom'
+
+const Home = () => <h1>Главная — Nurislam La Mama</h1>
+const Pizza = () => <h1>Страница пиццы</h1>
+const Cart = () => <h1>Корзина</h1>
+const Checkout = () => <h1>Оформление заказа</h1>
 
 const App = () => {
-  const url = 'https://6b08254d58419b87a4393d17.mockapi.io/pizza'
-  const [data, setData] = useState([])
-  useEffect(() => {
-    axios.get(url).then(res => setData(res.data));
-  }, [])
   return (
-    <div>
-      {data.map((pizza) => {
-        return <h1>{pizza.name}</h1>
-      })}
-    </div>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/pizza/:id" element={<Pizza />} />
+      <Route path="/cart" element={<Cart />} />
+      <Route path="/checkout" element={<Checkout />} />
+    </Routes>
   )
 }
 
-export default App 
+export default App
